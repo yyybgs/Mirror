@@ -1,0 +1,107 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`app shell responsive layout (R12.1) > renders a stable responsive shell structure (nav + main regions) 1`] = `"<div class="mirror-shell"><nav class="mirror-nav" aria-label="Primary"><span class="mirror-nav__brand">Mirror</span><a class="mirror-nav__link" href="#/today" data-nav-id="today" aria-current="page">Today</a><a class="mirror-nav__link" href="#/timeline" data-nav-id="timeline">Timeline</a><a class="mirror-nav__link" href="#/insights" data-nav-id="insights">Insights</a><a class="mirror-nav__link" href="#/settings" data-nav-id="settings">Settings</a></nav><main class="mirror-main" id="mirror-main"></main></div>"`;
+
+exports[`app shell responsive layout (R12.1) > ships the responsive breakpoints in the single-codebase stylesheet 1`] = `
+":root {
+  --mirror-bg: #0f1115;
+  --mirror-surface: #171a21;
+  --mirror-accent: #5b7cfa;
+  --mirror-text: #e8eaed;
+  --mirror-muted: #9aa0aa;
+  --mirror-nav-size: 14rem;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--mirror-bg);
+  color: var(--mirror-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.mirror-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.mirror-nav {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--mirror-surface);
+  padding: 0.5rem;
+}
+
+.mirror-nav__brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.5rem 0.75rem;
+  color: var(--mirror-accent);
+}
+
+.mirror-nav__link {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--mirror-muted);
+  text-decoration: none;
+  text-align: center;
+  flex: 1 1 auto;
+}
+
+.mirror-nav__link:hover,
+.mirror-nav__link[aria-current="page"] {
+  background: rgba(91, 124, 250, 0.16);
+  color: var(--mirror-text);
+}
+
+.mirror-main {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 5rem;
+}
+
+/* Mobile-first base: navigation pinned to the bottom as a horizontal bar. */
+.mirror-nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  flex-direction: row;
+  justify-content: space-around;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.mirror-nav__brand { display: none; }
+
+/* Tablet and up: a little breathing room. */
+@media (min-width: 600px) {
+  .mirror-main { padding: 1.5rem 1.5rem 6rem; }
+}
+
+/* Desktop: navigation becomes a side rail beside the content column. */
+@media (min-width: 900px) {
+  .mirror-shell { flex-direction: row; }
+  .mirror-nav {
+    position: sticky;
+    top: 0;
+    inset: auto;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: var(--mirror-nav-size);
+    flex: 0 0 var(--mirror-nav-size);
+    border-top: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .mirror-nav__brand { display: block; }
+  .mirror-nav__link { text-align: left; flex: 0 0 auto; }
+  .mirror-main { padding: 2rem 2.5rem; }
+}"
+`;

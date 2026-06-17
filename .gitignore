@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+
+# Editor
+.vscode/
+
+# Local environment / secrets (DeepSeek API key, etc.)
+.env
+.env.*
+!.env.example
